@@ -737,6 +737,23 @@ button.primary, button.secondary, .mini-btn, .account-btn {
   .hero { margin-bottom: 22px; }
 }
 
+
+.nav-label-space { margin-top: 30px; }
+.nav-symbol { display: inline-grid; width: 19px; place-items: center; color: var(--muted); font-size: 19px; line-height: 1; font-weight: 400; }
+.nav-btn.active .nav-symbol { color: var(--accent-strong); }
+.nav-btn { gap: 12px; }
+.simple-page-intro { margin-bottom: 24px; }
+.simple-page-intro h1 { margin: 10px 0 8px; font-size: clamp(30px, 4vw, 42px); letter-spacing: -.045em; }
+.simple-page-intro p { max-width: 620px; color: var(--muted); }
+.category-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.category-tile { min-height: 112px; padding: 18px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); }
+.category-tile:hover { border-color: var(--accent-border); background: var(--surface-raised); }
+.category-tile strong { display: block; margin-bottom: 6px; font-size: 14px; }
+.category-tile span { color: var(--muted); font-size: 11px; }
+.personal-list { display: grid; gap: 12px; }
+.personal-empty { padding: 42px 22px; text-align: center; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
+.save-api-btn { margin-top: 14px; padding: 8px 12px; color: var(--accent-strong); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 8px; font-size: 11px; font-weight: 650; }
+@media(max-width:760px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 </style>
  </head>
  <body>
@@ -755,39 +772,17 @@ button.primary, button.secondary, .mini-btn, .account-btn {
       <div class="brand-sub">API INTELLIGENCE</div>
      </div>
     </div>
-    <div class="nav-label">WORKSPACE</div>
+    <div class="nav-label">DISCOVER</div>
     <nav aria-label="Main navigation" class="nav">
-     <button class="nav-btn active" data-page="home">
-      <svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
-       <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"></path>
-      </svg>
-      Home
-      <span class="nav-shortcut">01</span>
-     </button>
-     <button class="nav-btn" data-page="scanner">
-      <svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
-       <circle cx="10.8" cy="10.8" r="7.2"></circle>
-       <path d="m16 16 5 5M10.8 7v7.6M7 10.8h7.6"></path>
-      </svg>
-      Scanner
-      <span class="nav-shortcut">02</span>
-     </button>
-     <button class="nav-btn" data-page="library">
-      <svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
-       <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5Z"></path>
-       <path d="M4 4.5v17M8 6h8M8 10h8M8 14h5"></path>
-      </svg>
-      API Library
-      <span class="nav-shortcut">03</span>
-     </button>
-     <button class="nav-btn" data-page="keys">
-      <svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
-       <circle cx="7.5" cy="15.5" r="3.5"></circle>
-       <path d="m10.5 12.5 7-7 2 2m-3 1 2 2"></path>
-      </svg>
-      Keys
-      <span class="nav-shortcut">04</span>
-     </button>
+     <button class="nav-btn active" data-page="home"><span class="nav-symbol">⌂</span>Home</button>
+     <button class="nav-btn" data-page="scanner"><span class="nav-symbol">⌕</span>Discover APIs</button>
+     <button class="nav-btn" data-page="explore"><span class="nav-symbol">◈</span>Explore categories</button>
+     <button class="nav-btn" data-page="library"><span class="nav-symbol">▤</span>API Library</button>
+    </nav>
+    <div class="nav-label nav-label-space">YOUR SPACE</div>
+    <nav aria-label="Personal library" class="nav">
+     <button class="nav-btn" data-page="saved"><span class="nav-symbol">♡</span>Saved APIs</button>
+     <button class="nav-btn" data-page="history"><span class="nav-symbol">◷</span>Discovery history</button>
     </nav>
     <div class="side-bottom">
      <div class="server-card">
@@ -1076,6 +1071,25 @@ button.primary, button.secondary, .mini-btn, .account-btn {
        <b>Global sharing:</b> entries are saved to the shared PostgreSQL database connected to this deployment, so the same API Library is available to every visitor. Entries contain public API metadata, never API keys or authentication secrets.
       </div>
      </section>
+     <section class="page" id="explorePage">
+      <div class="simple-page-intro"><div class="eyebrow">BROWSE THE ECOSYSTEM</div><h1>Explore <span class="accent">categories.</span></h1><p>Find APIs by the kind of work you want to do.</p></div>
+      <div class="category-grid">
+       <button class="category-tile" data-category="AI / LLM"><strong>AI & language models</strong><span>Chat, embeddings, vision and inference</span></button>
+       <button class="category-tile" data-category="Developer tools"><strong>Developer tools</strong><span>Code, infrastructure and automation</span></button>
+       <button class="category-tile" data-category="Data"><strong>Data & analytics</strong><span>Search, databases and information</span></button>
+       <button class="category-tile" data-category="Media"><strong>Media & creativity</strong><span>Images, video, audio and design</span></button>
+       <button class="category-tile" data-category="Maps"><strong>Maps & location</strong><span>Geospatial and travel services</span></button>
+       <button class="category-tile" data-category="Payments"><strong>Payments & commerce</strong><span>Billing, stores and transactions</span></button>
+      </div>
+     </section>
+     <section class="page" id="savedPage">
+      <div class="simple-page-intro"><div class="eyebrow">YOUR COLLECTION</div><h1>Saved <span class="accent">APIs.</span></h1><p>Keep useful services close at hand. Saved items are stored in this browser.</p></div>
+      <div class="personal-list" id="savedList"><div class="personal-empty">No saved APIs yet. Save an API from the library to see it here.</div></div>
+     </section>
+     <section class="page" id="historyPage">
+      <div class="simple-page-intro"><div class="eyebrow">YOUR RECENT ACTIVITY</div><h1>Discovery <span class="accent">history.</span></h1><p>Pick up where you left off with searches from this browser.</p></div>
+      <div class="personal-list" id="historyList"><div class="personal-empty">Your searches will appear here after your first discovery.</div></div>
+     </section>
      <section class="page" id="keysPage">
       <div class="page-heading">
        <div class="eyebrow">VALIDATED CREDENTIALS</div>
@@ -1161,7 +1175,7 @@ function setStatus(id,text,type=''){const el=$(id);el.textContent=text;el.classN
 function hideStatus(id){$(id).className='status-line';$(id).textContent='';}
 async function api(path,options={}){const headers={...(options.headers||{})};if(options.body){headers['Content-Type']='application/json';headers['X-CSRF-Token']=csrf;}const res=await fetch(path,{...options,headers,credentials:'same-origin'});let data={};try{data=await res.json();}catch{}if(!res.ok)throw new Error(data.error||('Request failed ('+res.status+')'));return data;}
 initTheme();$('darkModeBtn').addEventListener('click',()=>setTheme('dark'));$('lightModeBtn').addEventListener('click',()=>setTheme('light'));$('soundToggle').addEventListener('click',()=>{soundEnabled=!soundEnabled;$('soundToggle').setAttribute('aria-pressed',String(soundEnabled));$('soundToggle').setAttribute('aria-label',soundEnabled?'Mute interface sounds':'Enable interface sounds');$('soundToggle').title=soundEnabled?'Mute interface sounds':'Enable interface sounds';$('soundToggle').style.opacity=soundEnabled?'1':'.48';if(soundEnabled)playUiSound('toggle');});document.addEventListener('click',e=>{const target=e.target.closest('button,a');if(target&&!target.disabled&&target.id!=='soundToggle'&&target.id!=='darkModeBtn'&&target.id!=='lightModeBtn')playUiSound('tap');});
-function switchPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(name+'Page').classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const titles={home:'Home',scanner:'Scanner',library:'API Library',keys:'Keys'};$('crumbName').textContent=titles[name]||name;$('sidebar').classList.remove('open');if(name==='library')loadLibrary();if(name==='keys')loadKeys();}
+function switchPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(name+'Page').classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const titles={home:'Home',scanner:'Discover APIs',explore:'Explore categories',library:'API Library',saved:'Saved APIs',history:'Discovery history',keys:'Keys'};$('crumbName').textContent=titles[name]||name;$('sidebar').classList.remove('open');if(name==='library')loadLibrary();if(name==='saved')renderSaved();if(name==='history')renderHistory();}
 document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));$('goScanner').addEventListener('click',()=>switchPage('scanner'));$('mobileMenu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
 function fillModels(provider,models){const select=$('llmModel');select.replaceChildren();(models&&models.length?models:providerDefaults[provider]||[]).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;select.append(o);});$('modelSource').textContent=models&&models.length?'PROVIDER MODEL LIST':'SUGGESTED MODELS';}
 $('llmProvider').addEventListener('change',()=>fillModels($('llmProvider').value,providerDefaults[$('llmProvider').value]));
@@ -1269,17 +1283,24 @@ $('discoverBtn').addEventListener('click',async()=>{
   const d=await api('/api/discover',{method:'POST',body:JSON.stringify({provider,model,api_key:key,query})});
   renderHits(d.hits||[]);
   const stats=d.stats||{live:0,limited:0,dropped_dead:0};
-  setStatus('scanStatus',`Discovery complete · ${stats.live} live, ${stats.limited} rate-limited, ${stats.dropped_dead} dead dropped.`,'success');
-  if(d.has_live&&d.live_keys&&d.live_keys.length>0){setTimeout(()=>showConfettiPopup(d.live_keys[0]),150);}
+  try{const history=JSON.parse(localStorage.getItem('nightscan-history')||'[]');history.unshift({query,count:(d.hits||[]).length,date:new Date().toLocaleString()});localStorage.setItem('nightscan-history',JSON.stringify(history.slice(0,40)));}catch{}
+  setStatus('scanStatus',`Discovery complete · ${stats.live||0} live, ${stats.limited||0} limited, ${stats.dropped_dead||0} unavailable.`,'success');
  }catch(e){
   $('resultBody').innerHTML='<div class="empty"><div class="empty-icon">!</div><strong>Discovery could not complete</strong><p></p></div>';$('resultBody').querySelector('p').textContent=e.message;setStatus('scanStatus',e.message,'error');$('resultCount').textContent='ERROR';
  }finally{btn.disabled=false;btn.textContent='◈  START DISCOVERY';}
 });
 
 // --- LIBRARY ---
-function renderLibrary(items){const grid=$('libraryGrid');grid.replaceChildren();if(!items.length){const d=document.createElement('div');d.className='empty-library';d.textContent='No matching API entries yet.';grid.append(d);return;}
- items.forEach(item=>{const card=document.createElement('article');card.className='library-entry';const top=document.createElement('div');top.className='entry-top';const left=document.createElement('div');const h=document.createElement('h3');h.textContent=item.name;const p=document.createElement('div');p.className='entry-provider';p.textContent=item.provider;left.append(h,p);const cat=document.createElement('span');cat.className='entry-cat';cat.textContent=item.category||'API';top.append(left,cat);const summary=document.createElement('p');summary.textContent=item.summary||'No description available.';const url=document.createElement('a');url.className='entry-url';url.href=item.docs_url;url.target='_blank';url.rel='noopener noreferrer';url.textContent=item.docs_url;const foot=document.createElement('div');foot.className='entry-foot';const who=document.createElement('span');who.textContent='ADDED BY '+(item.submitted_by||'COMMUNITY');const when=document.createElement('span');when.textContent=(item.created_at||'').slice(0,10);foot.append(who,when);card.append(top,summary,url,foot);grid.append(card);});}
-async function loadLibrary(){try{const q=$('librarySearch').value.trim();const d=await api('/api/library'+(q?'?q='+encodeURIComponent(q):''));renderLibrary(d.items||[]);$('homeLibraryCount').textContent=d.count;}catch(e){$('libraryGrid').textContent=e.message;}}
+function getSaved(){try{return JSON.parse(localStorage.getItem('nightscan-saved-apis')||'[]')}catch{return []}}
+function setSaved(items){try{localStorage.setItem('nightscan-saved-apis',JSON.stringify(items))}catch{}}
+function saveApiLocal(item){const items=getSaved();if(!items.some(x=>x.base_url===item.base_url)){items.unshift(item);setSaved(items)}}
+function makeLibraryCard(item,allowSave=true){const card=document.createElement('article');card.className='library-entry';const top=document.createElement('div');top.className='entry-top';const left=document.createElement('div');const h=document.createElement('h3');h.textContent=item.name;const p=document.createElement('div');p.className='entry-provider';p.textContent=item.provider;left.append(h,p);const cat=document.createElement('span');cat.className='entry-cat';cat.textContent=item.category||'API';top.append(left,cat);const summary=document.createElement('p');summary.textContent=item.summary||'No description available.';const url=document.createElement('a');url.className='entry-url';url.href=item.docs_url;url.target='_blank';url.rel='noopener noreferrer';url.textContent=item.docs_url;card.append(top,summary,url);if(allowSave){const save=document.createElement('button');save.className='save-api-btn';save.textContent=getSaved().some(x=>x.base_url===item.base_url)?'Saved':'♡ Save API';save.disabled=save.textContent==='Saved';save.addEventListener('click',()=>{saveApiLocal(item);save.textContent='Saved';save.disabled=true;});card.append(save)}const foot=document.createElement('div');foot.className='entry-foot';const who=document.createElement('span');who.textContent='ADDED BY '+(item.submitted_by||'COMMUNITY');const when=document.createElement('span');when.textContent=(item.created_at||'').slice(0,10);foot.append(who,when);card.append(foot);return card}
+function renderLibrary(items){const grid=$('libraryGrid');grid.replaceChildren();if(!items.length){const d=document.createElement('div');d.className='empty-library';d.textContent='No matching API entries yet.';grid.append(d);return;}items.forEach(item=>grid.append(makeLibraryCard(item)));}
+async function loadLibrary(){try{const q=$('librarySearch').value.trim();const d=await api('/api/library'+(q?'?q='+encodeURIComponent(q):''));renderLibrary(d.items||[]);$('homeLibraryCount').textContent=d.count;}catch(e){$('libraryGrid').textContent=e.message;}} 
+function renderSaved(){const box=$('savedList');box.replaceChildren();const items=getSaved();if(!items.length){const empty=document.createElement('div');empty.className='personal-empty';empty.textContent='No saved APIs yet. Save an API from the library to see it here.';box.append(empty);return;}items.forEach(item=>box.append(makeLibraryCard(item,false)));}
+function renderHistory(){const box=$('historyList');box.replaceChildren();let items=[];try{items=JSON.parse(localStorage.getItem('nightscan-history')||'[]')}catch{}if(!items.length){const empty=document.createElement('div');empty.className='personal-empty';empty.textContent='Your searches will appear here after your first discovery.';box.append(empty);return;}items.forEach(item=>{const card=document.createElement('article');card.className='library-entry';const h=document.createElement('h3');h.textContent=item.query;const p=document.createElement('p');p.textContent=(item.count||0)+' API candidates · '+(item.date||'');const btn=document.createElement('button');btn.className='save-api-btn';btn.textContent='Search again';btn.addEventListener('click',()=>{$('researchQuery').value=item.query;switchPage('scanner')});card.append(h,p,btn);box.append(card);});}
+document.querySelectorAll('.category-tile').forEach(tile=>tile.addEventListener('click',()=>{$('librarySearch').value=tile.dataset.category;switchPage('library');loadLibrary();}));
+
 $('refreshLibrary').addEventListener('click',loadLibrary);let searchDebounce; $('librarySearch').addEventListener('input',()=>{clearTimeout(searchDebounce);searchDebounce=setTimeout(loadLibrary,250);});
 
 // --- KEYS TAB ---
@@ -1321,7 +1342,7 @@ window.addEventListener('keydown', event => {
     if (!event.altKey || event.ctrlKey || event.metaKey) { return; }
     const activeTag = document.activeElement?.tagName;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) { return; }
-    const shortcuts = {'1': 'home','2': 'scanner','3': 'library','4': 'keys'};
+    const shortcuts = {'1': 'home','2': 'scanner','3': 'library'};
     const destination = shortcuts[event.key];
     if (destination) { event.preventDefault(); switchPage(destination); }
 });
