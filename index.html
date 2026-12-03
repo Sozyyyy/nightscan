@@ -676,6 +676,67 @@ a { color: var(--accent-strong); }
   }
 }
 
+
+/* Product-facing simplification: hide internal infrastructure and reduce dashboard noise */
+.server-card, .side-version, .connection, .sound-toggle,
+#homePage .stats, #homePage .hero-code,
+#homePage > section.panel[style*="margin-top"] {
+  display: none !important;
+}
+.nav-shortcut { display: none; }
+.brand { padding-bottom: 34px; }
+.nav { gap: 3px; }
+.nav-btn {
+  height: 43px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.workspace { padding-top: 38px; }
+.topbar { min-height: 64px; }
+.crumb { font-size: 12px; }
+.hero { margin-bottom: 27px; }
+.hero h1, .page-heading h1 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+.panel-title, .panel-head strong, .form-head strong {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.panel-sub, .lead { line-height: 1.7; }
+.panel, .form-card, .result-panel, .library-entry {
+  border-radius: 13px;
+  border-color: var(--line);
+}
+.panel-head { padding: 20px 22px; }
+.panel-body { padding: 20px 22px; }
+.link-row { padding: 15px 0; }
+.pill {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+button.primary, button.secondary, .mini-btn, .account-btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 650;
+}
+.account-btn { font-size: 12px; }
+.field-label { letter-spacing: 0.025em; }
+.field-label span { font-size: 11px; }
+.field-label small { display: none; }
+@media (max-width: 760px) {
+  .workspace { padding-top: 27px; }
+  .hero { margin-bottom: 22px; }
+}
+
 </style>
  </head>
  <body>
