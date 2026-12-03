@@ -586,7 +586,97 @@ html[data-theme="light"] .api-actions button {
     .confetti-actions { grid-template-columns: 1fr; }
     .confetti-card h2 { font-size: 22px; }
 }
-  </style>
+  
+/* NIGHTSCAN calm UI refresh — presentation only */
+:root {
+  --bg: #101114;
+  --side: #0d0e11;
+  --surface: #17191e;
+  --surface-raised: #1c1f25;
+  --surface-soft: #22252c;
+  --surface-field: #121419;
+  --line: rgba(225, 229, 240, 0.075);
+  --line-strong: rgba(225, 229, 240, 0.13);
+  --text: #e8e9ed;
+  --muted: #a1a5b0;
+  --faint: #737987;
+  --accent: #a69ad8;
+  --accent-strong: #c0b5eb;
+  --accent-soft: rgba(166, 154, 216, 0.10);
+  --accent-border: rgba(166, 154, 216, 0.22);
+  --good: #8db9a1;
+  --bad: #d38f91;
+}
+html[data-theme="light"] {
+  --bg: #f4f4f6;
+  --side: #eeeeF1;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-soft: #f0f0f4;
+  --surface-field: #ffffff;
+  --line: rgba(35, 37, 48, 0.08);
+  --line-strong: rgba(35, 37, 48, 0.14);
+  --text: #282a32;
+  --muted: #666b78;
+  --faint: #8b909b;
+  --accent: #7768b2;
+  --accent-strong: #67589f;
+  --accent-soft: rgba(119, 104, 178, 0.09);
+  --accent-border: rgba(119, 104, 178, 0.2);
+  --good: #397b56;
+  --bad: #aa4f58;
+}
+body {
+  background: var(--bg);
+  font-family: "Manrope", Inter, system-ui, sans-serif;
+}
+.sidebar, .topbar { background: var(--side); }
+.topbar { backdrop-filter: none; }
+.brand-icon, .nav-btn.active, .pill, .empty-icon,
+.api-actions a, .api-actions button {
+  box-shadow: none;
+}
+.stat, .panel, .form-card, .api-result, .library-entry,
+.server-card, .how-card, .auth-card, .modal-card {
+  background: var(--surface);
+  box-shadow: none;
+}
+.stat { border-radius: 11px; }
+.panel, .form-card, .result-panel, .library-entry {
+  border-radius: 11px;
+}
+.nav-btn { border-radius: 8px; }
+.nav-btn.active { background: var(--surface-soft); }
+.primary {
+  color: #17151f;
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  box-shadow: none;
+}
+.primary:hover {
+  color: #17151f;
+  background: #d0c8ef;
+  border-color: #d0c8ef;
+  box-shadow: none;
+}
+a { color: var(--accent-strong); }
+.api-result:hover, .library-entry:hover,
+.stat:hover, .how-card:hover {
+  transform: none;
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+.page.active { animation: page-arrive 120ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
  </head>
  <body>
   <div class="layout">
